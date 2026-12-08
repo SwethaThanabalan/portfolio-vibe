@@ -15,7 +15,7 @@ gtag('js', new Date());
 gtag('config', 'G-WGZC4LZF5T');
 (function () {
   var paths = { sahay: '/project/sahay/', 'monster-walk': '/project/monster-walk/', septa: '/project/septa/',
-    'adult-you': '/project/adult-you/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
+    'adult-you': '/project/adult-you/', dwt: '/project/dwt-crossing-assistant/', mova: '/project/mova/', rainier: '/project/rainier-light-clock/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
   var last = location.pathname;
   window.addEventListener('hashchange', function () {
     var p = paths[location.hash.slice(1)] || (location.hash ? null : '/');
@@ -2308,6 +2308,26 @@ p.eyebrow, .cs-meta dt, .stop-count, .deck-label, .cs-tldr .eyebrow, .cs-page .c
 .beyond-card .eyebrow { margin: 10px 0 0; }
 .beyond-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
 .beyond-text { font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); max-width: 44ch; }
+.cs-cover-clear img { background: linear-gradient(160deg, var(--accent-soft), transparent 80%); box-shadow: none; }
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 24px; }
+.cs-stat { padding: 18px 20px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 72%, transparent); box-shadow: inset 0 0 0 1px var(--hairline); }
+.cs-stat strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; color: var(--gold); }
+.cs-stat span { display: block; margin-top: 8px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 28px; }
+.cs-screens figure { margin: 0; }
+.cs-screens img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(23, 40, 60, 0.16)); }
+.cs-screens figcaption, .cs-log figcaption { margin-top: 14px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-screens figcaption strong, .cs-log figcaption strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.cs-pairs { display: grid; gap: 12px; margin: 16px 0 0; }
+.cs-pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
+.cs-pairs dt { font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--ink); }
+.cs-pairs dd { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+.cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.cs-log li { counter-increment: log; }
+.cs-log figure { margin: 0; }
+.cs-log img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.cs-log figcaption strong::before { content: counter(log, decimal-leading-zero) "  "; color: var(--gold); white-space: pre; }
+@media (max-width: 560px) { .cs-pairs > div { grid-template-columns: 1fr; gap: 4px; } }
 .other-pic { background: linear-gradient(160deg, var(--accent-soft), transparent 75%); }
 .other-pic img { object-fit: contain; object-position: center bottom; }
 .other-card .beyond-title, .other-card .beyond-text { margin: 0; }
@@ -2479,27 +2499,30 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   <span class="also-head" aria-hidden="true">other projects</span>
   <div class="hairline"></div>
   <div class="beyond-grid">
-    <article class="beyond-card other-card">
+    <a class="beyond-card other-card" href="/project/dwt-crossing-assistant/" data-spa="dwt">
       <span class="beyond-pic other-pic"><img src="assets/dwt/screens.webp" srcset="assets/dwt/screens.webp 1x, assets/dwt/screens@2x.webp 2x" alt="Three phone screens from DWT Crossing Assistant: a crossing assistant chat, a home screen showing an 11 minute tunnel crossing with a Go now verdict and live lane status, and a list of dinner, music and dessert spots near the Windsor exit with partner deals." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">Halloween hackathon &middot; 3 hours &middot; solo</span>
       <h3 class="beyond-title">DWT Crossing Assistant</h3>
       <p class="beyond-text">A Detroit&ndash;Windsor Tunnel app that tells drivers when to cross and pays the toll in either currency.</p>
       <p class="other-role">Role: Product designer</p>
-    </article>
-    <article class="beyond-card other-card">
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="beyond-card other-card" href="/project/mova/" data-spa="mova">
       <span class="beyond-pic other-pic"><img src="assets/mova/screens.webp" srcset="assets/mova/screens.webp 1x, assets/mova/screens@2x.webp 2x" alt="Three phone screens from MOVA: a 9th grader's home screen with a one-tap morning check-in, a message from her mentor Jaylen and a bus to catch, a mentor dashboard showing his crew of five with who needs a check-in, and the same mentor dashboard in dark mode." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">DevFest hackathon &middot; one day &middot; team of 4</span>
       <h3 class="beyond-title">MOVA</h3>
       <p class="beyond-text">An app that turns students who often miss school into mentors for 9th graders.</p>
       <p class="other-role">Role: Brand, visual and product designer</p>
-    </article>
-    <article class="beyond-card other-card">
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="beyond-card other-card" href="/project/rainier-light-clock/" data-spa="rainier">
       <span class="beyond-pic"><img src="assets/rainier/prototype.webp" srcset="assets/rainier/prototype.webp 1x, assets/rainier/prototype@2x.webp 2x" alt="A yellow 3D-printed relief of Mount Rainier inside a rounded rectangular frame on a dark shelf, with three smaller test frames of the same design in front of it." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">3D printing &middot; in progress</span>
       <h3 class="beyond-title">Rainier light clock</h3>
       <p class="beyond-text">A Mount Rainier relief, modelled in Blender and printed at home. Next: swappable mountains and light that shifts from morning to evening.</p>
       <p class="other-role">Role: Product designer</p>
-    </article>
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
   </div>
 </section>
 
@@ -2657,6 +2680,13 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   </div>
   <p class="about-more">More of what I make: <a href="/photography/" data-spa="photography">Photography</a> and <a href="/graphic-design/" data-spa="graphic-design">Graphic design</a>.</p>
 </section>
+
+
+
+
+
+
+
 
 
 
@@ -3371,7 +3401,7 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   var pages = Array.prototype.slice.call(document.querySelectorAll('#about, [data-page]'));
   if (!pages.length) return;
   var baseTitle = document.title;
-  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You' };
+  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You', dwt: 'DWT Crossing Assistant', mova: 'MOVA', rainier: 'Rainier light clock' };
   var lastHome = 0;
   function show() {
     var id = location.hash.slice(1) || window.__PAGE__ || '', match = null;

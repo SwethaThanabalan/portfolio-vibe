@@ -13,7 +13,7 @@ gtag('js', new Date());
 gtag('config', 'G-WGZC4LZF5T');
 (function () {
   var paths = { sahay: '/project/sahay/', 'monster-walk': '/project/monster-walk/', septa: '/project/septa/',
-    'adult-you': '/project/adult-you/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
+    'adult-you': '/project/adult-you/', dwt: '/project/dwt-crossing-assistant/', mova: '/project/mova/', rainier: '/project/rainier-light-clock/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
   var last = location.pathname;
   window.addEventListener('hashchange', function () {
     var p = paths[location.hash.slice(1)] || (location.hash ? null : '/');
@@ -2250,6 +2250,26 @@ p.eyebrow, .cs-meta dt, .stop-count, .deck-label, .cs-tldr .eyebrow, .cs-page .c
 .beyond-card .eyebrow { margin: 10px 0 0; }
 .beyond-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
 .beyond-text { font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); max-width: 44ch; }
+.cs-cover-clear img { background: linear-gradient(160deg, var(--accent-soft), transparent 80%); box-shadow: none; }
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 24px; }
+.cs-stat { padding: 18px 20px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 72%, transparent); box-shadow: inset 0 0 0 1px var(--hairline); }
+.cs-stat strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; color: var(--gold); }
+.cs-stat span { display: block; margin-top: 8px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 28px; }
+.cs-screens figure { margin: 0; }
+.cs-screens img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(23, 40, 60, 0.16)); }
+.cs-screens figcaption, .cs-log figcaption { margin-top: 14px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-screens figcaption strong, .cs-log figcaption strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.cs-pairs { display: grid; gap: 12px; margin: 16px 0 0; }
+.cs-pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
+.cs-pairs dt { font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--ink); }
+.cs-pairs dd { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+.cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.cs-log li { counter-increment: log; }
+.cs-log figure { margin: 0; }
+.cs-log img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.cs-log figcaption strong::before { content: counter(log, decimal-leading-zero) "  "; color: var(--gold); white-space: pre; }
+@media (max-width: 560px) { .cs-pairs > div { grid-template-columns: 1fr; gap: 4px; } }
 .other-pic { background: linear-gradient(160deg, var(--accent-soft), transparent 75%); }
 .other-pic img { object-fit: contain; object-position: center bottom; }
 .other-card .beyond-title, .other-card .beyond-text { margin: 0; }
@@ -2421,27 +2441,30 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   <span class="also-head" aria-hidden="true">other projects</span>
   <div class="hairline"></div>
   <div class="beyond-grid">
-    <article class="beyond-card other-card">
+    <a class="beyond-card other-card" href="/project/dwt-crossing-assistant/" data-spa="dwt">
       <span class="beyond-pic other-pic"><img src="assets/dwt/screens.webp" srcset="assets/dwt/screens.webp 1x, assets/dwt/screens@2x.webp 2x" alt="Three phone screens from DWT Crossing Assistant: a crossing assistant chat, a home screen showing an 11 minute tunnel crossing with a Go now verdict and live lane status, and a list of dinner, music and dessert spots near the Windsor exit with partner deals." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">Halloween hackathon &middot; 3 hours &middot; solo</span>
       <h3 class="beyond-title">DWT Crossing Assistant</h3>
       <p class="beyond-text">A Detroit&ndash;Windsor Tunnel app that tells drivers when to cross and pays the toll in either currency.</p>
       <p class="other-role">Role: Product designer</p>
-    </article>
-    <article class="beyond-card other-card">
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="beyond-card other-card" href="/project/mova/" data-spa="mova">
       <span class="beyond-pic other-pic"><img src="assets/mova/screens.webp" srcset="assets/mova/screens.webp 1x, assets/mova/screens@2x.webp 2x" alt="Three phone screens from MOVA: a 9th grader's home screen with a one-tap morning check-in, a message from her mentor Jaylen and a bus to catch, a mentor dashboard showing his crew of five with who needs a check-in, and the same mentor dashboard in dark mode." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">DevFest hackathon &middot; one day &middot; team of 4</span>
       <h3 class="beyond-title">MOVA</h3>
       <p class="beyond-text">An app that turns students who often miss school into mentors for 9th graders.</p>
       <p class="other-role">Role: Brand, visual and product designer</p>
-    </article>
-    <article class="beyond-card other-card">
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="beyond-card other-card" href="/project/rainier-light-clock/" data-spa="rainier">
       <span class="beyond-pic"><img src="assets/rainier/prototype.webp" srcset="assets/rainier/prototype.webp 1x, assets/rainier/prototype@2x.webp 2x" alt="A yellow 3D-printed relief of Mount Rainier inside a rounded rectangular frame on a dark shelf, with three smaller test frames of the same design in front of it." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">3D printing &middot; in progress</span>
       <h3 class="beyond-title">Rainier light clock</h3>
       <p class="beyond-text">A Mount Rainier relief, modelled in Blender and printed at home. Next: swappable mountains and light that shifts from morning to evening.</p>
       <p class="other-role">Role: Product designer</p>
-    </article>
+      <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
+    </a>
   </div>
 </section>
 
@@ -3203,6 +3226,227 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   </nav>
 </section>
 
+<section id="dwt" class="cs-page gutter" data-page hidden aria-labelledby="dwt-title">
+  <a href="#" class="about-back" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+
+  <header class="cs-head">
+    <p class="eyebrow">Hackathon &middot; AI product design</p>
+    <h1 id="dwt-title" class="cs-title">DWT Crossing Assistant: Should I cross now?</h1>
+    <p class="cs-lede">A revived Detroit&ndash;Windsor Tunnel app that tells drivers when to cross, pays the toll in either currency and plans a night out on the other side. Designed solo in 3 hours.</p>
+    <dl class="cs-meta">
+      <div><dt>Event</dt><dd>Think On the Spot Hackathon, Halloween Edition, Detroit</dd></div>
+      <div><dt>Role</dt><dd>Product designer, solo. Research, design system, screens and clickable prototype.</dd></div>
+      <div><dt>Time</dt><dd>3 hours</dd></div>
+      <div><dt>Tools</dt><dd>Claude, Figma, MiroFish</dd></div>
+    </dl>
+    <figure class="cs-figure cs-cover cs-cover-clear"><img src="assets/dwt/screens.webp" srcset="assets/dwt/screens.webp 1x, assets/dwt/screens@2x.webp 2x" alt="Three phone screens from DWT Crossing Assistant: a crossing assistant chat, a home screen showing an 11 minute tunnel crossing with a Go now verdict and live lane status, and a list of dinner, music and dessert spots near the Windsor exit with partner deals." width="1800" height="1200" loading="lazy"></figure>
+  </header>
+
+  <section class="cs-sec">
+    <p class="eyebrow">The problem</p>
+    <h2>Crossing still means guessing.</h2>
+    <p>Before crossing, drivers check the tunnel, border wait times and a map on three separate sites. The tunnel&rsquo;s own app hasn&rsquo;t had a visible update in years, and almost nobody uses it.</p>
+    <div class="cs-stats">
+      <div class="cs-stat"><strong>&minus;35%</strong><span>inbound trips through the tunnel and the Ambassador Bridge, year over year, after the Gordie Howe Bridge opened</span></div>
+      <div class="cs-stat"><strong>20&ndash;27%</strong><span>toll discount through the app that almost nobody uses</span></div>
+      <div class="cs-stat"><strong>Up to 30&times;</strong><span>what some drivers were charged for one crossing during a payment outage</span></div>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Research</p>
+    <h2>The barrier is trust, not missing features.</h2>
+    <p>Secondary research, a heuristic review of the current app and website, and proto-personas pointed to five pain points:</p>
+    <ul class="cs-list">
+      <li><strong>Two payment systems.</strong> The app and Nexpress are separate, and the app only takes US dollars.</li>
+      <li><strong>Broken payment trust.</strong> The outage charged some drivers 10 to 30 times for one crossing.</li>
+      <li><strong>Declined Canadian cards</strong> at unattended lanes.</li>
+      <li><strong>Unreliable wait times.</strong> The website&rsquo;s traffic panel sat on &ldquo;Loading&hellip;&rdquo;.</li>
+      <li><strong>An unused advantage.</strong> The tunnel is the only crossing that runs downtown to downtown, and nothing in the app used it.</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">The design</p>
+    <h2>One app between you and the river.</h2>
+    <p>One wallet in US and Canadian dollars replaces the Nexpress card and applies the discount automatically, with Face ID on every charge.</p>
+    <div class="cs-screens">
+      <figure><img src="assets/dwt/home.webp" alt="Home screen: an 11 minute tunnel crossing with a Go now verdict, live lane status and a comparison with the Gordie Howe Bridge" width="560" height="1217" loading="lazy"><figcaption><strong>Home</strong>&ldquo;Should I cross now?&rdquo; is answered at launch, with sources and a confidence level.</figcaption></figure>
+      <figure><img src="assets/dwt/assistant.webp" alt="Crossing assistant chat screen with a suggested question about leaving Detroit at 7am" width="560" height="1217" loading="lazy"><figcaption><strong>Ask</strong>Plain-language answers that compare the tunnel and both bridges.</figcaption></figure>
+      <figure><img src="assets/dwt/crossfor.webp" alt="Cross for screen listing dinner, live music and dessert spots near the Windsor exit with partner deals" width="560" height="1217" loading="lazy"><figcaption><strong>Cross for&hellip;</strong>Food, games and hotels near each exit, with partner deals.</figcaption></figure>
+      <figure><img src="assets/dwt/live.webp" alt="Live crossing screen showing progress through the tunnel and the next step at the CBSA booth" width="560" height="1217" loading="lazy"><figcaption><strong>Live crossing</strong>Tracks the trip, pays the toll and says what&rsquo;s next at customs.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Testing</p>
+    <h2>A simulated study, treated as hypotheses.</h2>
+    <p>With no time for real users, MiroFish simulated reactions from 7 proto-personas and 9 stakeholder groups over 72 rounds. Simulated agents agree too readily, so the results are hypotheses, not evidence.</p>
+    <ul class="cs-list">
+      <li>Real-time &ldquo;when to cross&rdquo; was the most praised feature.</li>
+      <li>Trust in AI advice was the biggest barrier, tied to the payment outage.</li>
+      <li>Dining and things to do came up across every persona.</li>
+    </ul>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Key decisions</p>
+    <article class="cs-decision">
+      <h3>Decision 1: Turning every concern into a feature</h3>
+      <p>I took each concern from the study and answered it in the app.</p>
+      <dl class="cs-pairs">
+        <div><dt>Can I trust the AI?</dt><dd>A &ldquo;How we know&rdquo; panel with sources and data age. No advice on stale data.</dd></div>
+        <div><dt>Was it right?</dt><dd>After each trip: &ldquo;We predicted 11 min. It took 12.&rdquo;</dd></div>
+        <div><dt>Double charges</dt><dd>One charge per crossing, automatic refunds and Face ID.</dd></div>
+        <div><dt>I want a person</dt><dd>A 24/7 line, with the context handed over.</dd></div>
+      </dl>
+    </article>
+    <article class="cs-decision">
+      <h3>Decision 2: Selling the destination, not just the crossing</h3>
+      <p>The tunnel is the only crossing that opens into both downtowns, so I designed around a night out. The app still compares all three crossings honestly. When the tunnel is fastest, it wins the trip.</p>
+    </article>
+    <article class="cs-decision">
+      <h3>Decision 3: Built for one hand, in line</h3>
+      <p>Every screen has a way back and works one-handed while waiting. It meets WCAG 2.1 AA: 4.5:1 contrast, 44 pt touch targets, a reduced-motion mode and text that scales to 200%.</p>
+    </article>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">What&rsquo;s next</p>
+    <h2>Test it with real commuters.</h2>
+    <ul class="cs-list">
+      <li>Test with 5 real commuters on each side of the border.</li>
+      <li>Run a 30-day pilot with Windsor healthcare commuters.</li>
+      <li>Sign 10 downtown partners: hotels and venues.</li>
+    </ul>
+  </section>
+
+  <nav class="cs-foot" aria-label="Project navigation">
+    <a href="#" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+    <a href="/project/mova/" data-spa="mova">Next: MOVA <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </nav>
+</section>
+
+<section id="mova" class="cs-page gutter" data-page hidden aria-labelledby="mova-title">
+  <a href="#" class="about-back" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+
+  <header class="cs-head">
+    <p class="eyebrow">Hackathon &middot; education</p>
+    <h1 id="mova-title" class="cs-title">MOVA: Show up. Show the way.</h1>
+    <p class="cs-lede">An app that turns students who often miss school into mentors that younger students count on, because when someone needs you, you show up.</p>
+    <dl class="cs-meta">
+      <div><dt>Event</dt><dd>Michigan DevFest + AI Hackathon, Detroit</dd></div>
+      <div><dt>Role</dt><dd>Brand, visual and product designer</dd></div>
+      <div><dt>Team</dt><dd>Team SNJ, 4 people</dd></div>
+      <div><dt>Time</dt><dd>One day</dd></div>
+    </dl>
+    <figure class="cs-figure cs-cover cs-cover-clear"><img src="assets/mova/screens.webp" srcset="assets/mova/screens.webp 1x, assets/mova/screens@2x.webp 2x" alt="Three phone screens from MOVA: a 9th grader's home screen with a one-tap morning check-in, a mentor dashboard showing a crew of five and who needs a check-in, and the same mentor dashboard in dark mode." width="1800" height="1200" loading="lazy"></figure>
+    <p class="cs-credit">Built by Team SNJ: Swetha Thanabalan, Samah Musleh, Joe and Neil. Brand, visual and product design by Swetha.</p>
+  </header>
+
+  <section class="cs-sec">
+    <p class="eyebrow">The problem</p>
+    <h2>More than 1 in 4 Michigan students is chronically absent.</h2>
+    <p>In Detroit the rate is 60%, and it peaks in high school around 10th grade. Students rarely stay home because they don&rsquo;t care. Late buses, falling behind, family duties and feeling like no one needs them make skipping easier than showing up.</p>
+    <p>Schools respond with calls home and warnings, which treat absent students as problems to manage.</p>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Meet Jaylen</p>
+    <h2>The kid who&rsquo;s always absent can be the reason someone else shows up.</h2>
+    <blockquote class="cs-quote">&ldquo;Nobody at school needs me. If I don&rsquo;t show up, nobody notices.&rdquo;<cite>Jaylen, 16, the primary persona</cite></blockquote>
+    <p>Jaylen takes two buses to school and misses one or two days a week. MOVA makes him a mentor to five 9th graders. One morning looks like this:</p>
+    <ol class="cs-list">
+      <li>Kayla, one of his mentees, taps &ldquo;Family stuff.&rdquo; She doesn&rsquo;t have to explain.</li>
+      <li>Jaylen gets a tip: check in kindly, don&rsquo;t ask why. MOVA drafts a kind message, checks that it&rsquo;s safe, and he sends it.</li>
+      <li>Mr. Robinson, the teacher advisor, approves Jaylen&rsquo;s log in one tap. The minutes count toward leadership credit.</li>
+    </ol>
+    <div class="cs-screens cs-screens-3">
+      <figure><img src="assets/mova/mentee.webp" alt="Kayla's home screen: a 6-day streak, a one-tap check-in with options like Bus is late and Family stuff, a message from her mentor Jaylen and her bus time" width="560" height="1217" loading="lazy"><figcaption><strong>Kayla&rsquo;s home</strong>A one-tap check-in that only she and her mentor see.</figcaption></figure>
+      <figure><img src="assets/mova/mentor.webp" alt="Jaylen's mentor dashboard: his streak, leadership credit hours, his crew of five with 3 here today, and a nudge that Kayla has her first math test" width="560" height="1217" loading="lazy"><figcaption><strong>Jaylen&rsquo;s dashboard</strong>His crew of five, and who needs him today.</figcaption></figure>
+      <figure><img src="assets/mova/mentor-dark.webp" alt="The same mentor dashboard in dark mode" width="560" height="1217" loading="lazy"><figcaption><strong>Dark mode</strong>The same dashboard, for late-night check-ins.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Brand</p>
+    <h2>Playful, never childish.</h2>
+    <p>MOVA needed to sound like a teammate, not a warning letter. The logo&rsquo;s forward arrow means moving ahead. Detroit Blue stands for trust and the home city, and Electric Lime marks wins and streaks. The voice celebrates effort and never shames a missed day: &ldquo;Streak paused, not lost,&rdquo; never &ldquo;You were absent 3 times this week.&rdquo;</p>
+    <figure class="cs-figure"><img src="assets/mova/brand.webp" alt="MOVA brand page: the logo on light and dark, five brand colors named Detroit Blue, Electric Lime, Hype Purple, Pop Pink and Spark Orange, and voice examples of what to say and what not to say" width="1200" height="1478" loading="lazy"><figcaption>The brand page from the MOVA Figma file.</figcaption></figure>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">How it works</p>
+    <h2>Figma as the source of truth, AI inside the app.</h2>
+    <ul class="cs-list">
+      <li>Google AI Studio for brainstorming, Figma for the design system and screens, and Lovable to build the app.</li>
+      <li>MentorMatch, built with IBM Bob, matches each mentor to the mentees who need what they&rsquo;re good at.</li>
+      <li>IBM Granite writes the tips, message drafts and catch-up questions. Granite Guardian checks every message before it&rsquo;s sent.</li>
+    </ul>
+    <p class="cs-note">Privacy by design: synthetic data only, and the AI never sees why a student is absent.</p>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">What&rsquo;s next</p>
+    <h2>From one Detroit school to all of Michigan.</h2>
+    <ul class="cs-list">
+      <li>A 90-day pilot at one Detroit high school: six crews, about 36 students, measuring mentor and mentee attendance.</li>
+      <li>Then Pontiac, Flint and Saginaw, then statewide, where mentees grow into mentors.</li>
+    </ul>
+  </section>
+
+  <nav class="cs-foot" aria-label="Project navigation">
+    <a href="#" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+    <a href="/project/rainier-light-clock/" data-spa="rainier">Next: Rainier light clock <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </nav>
+</section>
+
+<section id="rainier" class="cs-page gutter" data-page hidden aria-labelledby="rainier-title">
+  <a href="#" class="about-back" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+
+  <header class="cs-head">
+    <p class="eyebrow">3D printing &middot; in progress</p>
+    <h1 id="rainier-title" class="cs-title">Rainier light clock: A build log</h1>
+    <p class="cs-lede">A Mount Rainier relief in a rounded frame, modelled in Blender and printed at home. A project for learning Blender and 3D printing, still in progress.</p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Status</dt><dd>Building the prototype</dd></div>
+      <div><dt>Tools</dt><dd>Blender, Bambu Lab P2S with AMS 2 Pro</dd></div>
+    </dl>
+    <figure class="cs-figure cs-cover"><img src="assets/rainier/prototype.webp" srcset="assets/rainier/prototype.webp 1x, assets/rainier/prototype@2x.webp 2x" alt="A yellow 3D-printed relief of Mount Rainier inside a rounded rectangular frame on a dark shelf, with three smaller test frames of the same design in front of it." width="1800" height="1200" loading="lazy"></figure>
+  </header>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Build log</p>
+    <h2>From the box to the first relief.</h2>
+    <ol class="cs-log">
+      <li><figure><img src="assets/rainier/box.webp" alt="A toy poodle sniffing a large Bambu Lab 3D printer box on a wooden floor" width="1050" height="1400" loading="lazy"><figcaption><strong>The printer arrives.</strong>Ferro inspects the delivery first.</figcaption></figure></li>
+      <li><figure><img src="assets/rainier/printer.webp" alt="A Bambu Lab P2S 3D printer with an AMS 2 Pro filament unit on top, on a kitchen counter during setup" width="1050" height="1400" loading="lazy"><figcaption><strong>Setup.</strong>A four-spool AMS on top, for multi-color prints later.</figcaption></figure></li>
+      <li><figure><img src="assets/rainier/benchy.webp" alt="A small yellow 3D-printed test boat held in an open palm" width="1050" height="1400" loading="lazy"><figcaption><strong>First test print.</strong>The classic test boat, to check the printer before anything bigger.</figcaption></figure></li>
+      <li><figure><img src="assets/rainier/frame.webp" alt="Swetha holding up the yellow rounded rectangular frame, printed in sections" width="787" height="1400" loading="lazy"><figcaption><strong>The frame.</strong>Printed in sections that fit together.</figcaption></figure></li>
+    
+    </ol>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Where it&rsquo;s headed</p>
+    <h2>Swappable mountains, lit for the time of day.</h2>
+    <ul class="cs-list">
+      <li>Swappable printed inserts: Wiliwilinui in Hawai&#699;i, Mount Rainier and Yosemite&rsquo;s Half Dome.</li>
+      <li>Three filament colors through the AMS: cream for highlights, gray for mid tones and charcoal for the base.</li>
+      <li>Directional LED lighting for morning, noon and evening.</li>
+      <li>A rounded frame about 2 inches deep.</li>
+    </ul>
+    <p class="cs-note">Photos of the lit version will come next.</p>
+  </section>
+
+  <nav class="cs-foot" aria-label="Project navigation">
+    <a href="#" data-home><span class="arr" aria-hidden="true">&larr;</span> All Projects</a>
+    <a href="/project/dwt-crossing-assistant/" data-spa="dwt">Next: DWT Crossing Assistant <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </nav>
+</section>
+
+
 
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
   <div class="lb">
@@ -3904,7 +4148,7 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   var pages = Array.prototype.slice.call(document.querySelectorAll('#about, [data-page]'));
   if (!pages.length) return;
   var baseTitle = document.title;
-  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You' };
+  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You', dwt: 'DWT Crossing Assistant', mova: 'MOVA', rainier: 'Rainier light clock' };
   var lastHome = 0;
   function show() {
     var id = location.hash.slice(1), match = null;

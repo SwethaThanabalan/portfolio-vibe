@@ -26,6 +26,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://swethathanabalan.com/project/dwt-crossing-assistant/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swethathanabalan.com/project/mova/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swethathanabalan.com/project/rainier-light-clock/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://swethathanabalan.com/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
