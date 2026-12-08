@@ -35,7 +35,7 @@ PAGES = {
     'adult-you': {'path': '/project/adult-you/', 'kind': 'project', 'image': '/assets/adult-you/cover.jpg'},
     'dwt': {'path': '/project/dwt-crossing-assistant/', 'kind': 'project', 'image': '/assets/dwt/cover.jpg'},
     'mova': {'path': '/project/mova/', 'kind': 'project', 'image': '/assets/mova/cover.jpg'},
-    'rainier': {'path': '/project/rainier-light-clock/', 'kind': 'project', 'image': '/assets/rainier/cover.jpg'},
+    'rainier': {'path': '/project/malai/', 'kind': 'project', 'image': '/assets/rainier/cover.jpg'},
     'about': {'path': '/about/', 'kind': 'about', 'title': 'About %s | Product Designer & UX Designer' % NAME,
               'image': '/assets/about/me-grad.jpg'},
     'photography': {'path': '/photography/', 'kind': 'gallery', 'title': 'Photography | %s' % NAME,

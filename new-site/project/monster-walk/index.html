@@ -15,7 +15,7 @@ gtag('js', new Date());
 gtag('config', 'G-WGZC4LZF5T');
 (function () {
   var paths = { sahay: '/project/sahay/', 'monster-walk': '/project/monster-walk/', septa: '/project/septa/',
-    'adult-you': '/project/adult-you/', dwt: '/project/dwt-crossing-assistant/', mova: '/project/mova/', rainier: '/project/rainier-light-clock/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
+    'adult-you': '/project/adult-you/', dwt: '/project/dwt-crossing-assistant/', mova: '/project/mova/', rainier: '/project/malai/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
   var last = location.pathname;
   window.addEventListener('hashchange', function () {
     var p = paths[location.hash.slice(1)] || (location.hash ? null : '/');
@@ -2515,10 +2515,10 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
       <p class="other-role">Role: Brand, visual and product designer</p>
       <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
     </a>
-    <a class="beyond-card other-card" href="/project/rainier-light-clock/" data-spa="rainier">
+    <a class="beyond-card other-card" href="/project/malai/" data-spa="rainier">
       <span class="beyond-pic"><img src="assets/rainier/prototype.webp" srcset="assets/rainier/prototype.webp 1x, assets/rainier/prototype@2x.webp 2x" alt="A yellow 3D-printed relief of Mount Rainier inside a rounded rectangular frame on a dark shelf, with three smaller test frames of the same design in front of it." width="1800" height="1200" loading="lazy" decoding="async"></span>
       <span class="eyebrow">3D printing &middot; in progress</span>
-      <h3 class="beyond-title">Rainier light clock</h3>
+      <h3 class="beyond-title">Malai</h3>
       <p class="beyond-text">A Mount Rainier relief, modelled in Blender and printed at home. Next: swappable mountains and light that shifts from morning to evening.</p>
       <p class="other-role">Role: Product designer</p>
       <span class="beyond-go">See the project <span aria-hidden="true">&rarr;</span></span>
@@ -3412,7 +3412,7 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   var pages = Array.prototype.slice.call(document.querySelectorAll('#about, [data-page]'));
   if (!pages.length) return;
   var baseTitle = document.title;
-  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You', dwt: 'DWT Crossing Assistant', mova: 'MOVA', rainier: 'Rainier light clock' };
+  var titles = { about: 'About', photography: 'Photography', 'graphic-design': 'Graphic design', sahay: 'Sahay', 'monster-walk': 'Monster Walk', septa: 'SEPTA', 'adult-you': 'Adult You', dwt: 'DWT Crossing Assistant', mova: 'MOVA', rainier: 'Malai' };
   var lastHome = 0;
   function show() {
     var id = location.hash.slice(1) || window.__PAGE__ || '', match = null;
