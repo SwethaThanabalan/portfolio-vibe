@@ -2322,12 +2322,7 @@ p.eyebrow, .cs-meta dt, .stop-count, .deck-label, .cs-tldr .eyebrow, .cs-page .c
 .cs-pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
 .cs-pairs dt { font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--ink); }
 .cs-pairs dd { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
-.cs-pairs-3 > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.6fr); }
-.cs-pairs .cs-ask { font-style: italic; }
-.cs-pairs-head dt, .cs-pairs-head dd { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-style: normal; }
-@media (max-width: 720px) { .cs-pairs-head { display: none !important; } }
-@media (max-width: 720px) { .cs-pairs-3 > div { grid-template-columns: 1fr; gap: 4px; } }
-.cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+@media (max-width: 720px) { .cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 .cs-log li { counter-increment: log; }
 .cs-log figure { margin: 0; }
 .cs-log img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
@@ -2600,13 +2595,12 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
   <section class="cs-sec">
     <p class="eyebrow">The challenge</p>
     <h2>Revive an idea, with a clear Detroit connection and AI that does real work.</h2>
-    <p>Teams were judged on four criteria. Here is how the DWT Crossing Assistant answers each one.</p>
-    <dl class="cs-pairs cs-pairs-3">
-      <div class="cs-pairs-head" aria-hidden="true"><dt>Criterion</dt><dd>What judges looked for</dd><dd>How DWT answers it</dd></div>
-      <div><dt>Community and Detroit impact</dt><dd class="cs-ask">A clear Detroit connection and a useful reason to revive the idea.</dd><dd>The tunnel is owned by Detroit and Windsor and is the only crossing that runs downtown to downtown. More trips mean more toll revenue and visitor spending for both cities.</dd></div>
-      <div><dt>Practical usefulness and execution</dt><dd class="cs-ask">A working solution with AI performing a meaningful function.</dd><dd>A clickable prototype where the assistant answers &ldquo;Should I cross now?&rdquo; using live crossing data, with sources and a confidence level.</dd></div>
-      <div><dt>Creativity and innovation</dt><dd class="cs-ask">An original approach that adapts the old idea to a current need.</dd><dd>The tunnel&rsquo;s own app, revived for a new reality: a third crossing has opened, so the app competes on trust and on what&rsquo;s across the river.</dd></div>
-      <div><dt>Clarity and presentation</dt><dd class="cs-ask">A clear problem, understandable solution, working demo and credible impact explanation.</dd><dd>Five screens from splash to &ldquo;You&rsquo;re in Windsor,&rdquo; with KPIs and a pilot plan to measure impact.</dd></div>
+    <p>Teams were judged on four criteria:</p>
+    <dl class="cs-pairs">
+      <div><dt>Community and Detroit impact</dt><dd>A clear Detroit connection and a useful reason to revive the idea.</dd></div>
+      <div><dt>Practical usefulness and execution</dt><dd>A working solution with AI performing a meaningful function.</dd></div>
+      <div><dt>Creativity and innovation</dt><dd>An original approach that adapts the old idea to a current need.</dd></div>
+      <div><dt>Clarity and presentation</dt><dd>A clear problem, understandable solution, working demo and credible impact explanation.</dd></div>
     </dl>
   </section>
 
