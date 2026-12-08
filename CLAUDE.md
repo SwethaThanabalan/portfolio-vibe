@@ -1,84 +1,119 @@
-# CLAUDE.md — Project context for AI assistants
+# CLAUDE.md: project context for AI assistants
 
 This file orients an AI coding assistant working on this repository. Read it first.
 
 ## What this is
 
 The personal portfolio of **Swetha Thanabalan** (Product / UX / Visual Designer),
-live at **swethathanabalan.com**. It is a client-rendered single-page app.
+live at **swethathanabalan.com**.
 
-- **Stack:** React 18 + TypeScript, Vite 5, Tailwind CSS 3 (class-based dark mode),
-  React Router 7, `react-helmet-async` for head tags.
-- **Styling:** a custom CSS-variable design system in `src/index.css` (tokens), plus
-  Tailwind utilities. See `docs/04-brand-guidelines.md` and `brand/design-tokens.json`.
-- **Hosting:** GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
+**The live site is the static folder `new-site/`.** It is plain HTML, CSS and JS with no
+framework and no npm build. The old React/Vite app in `src/` (plus `public/`, `package.json`,
+`vite.config.ts`, etc.) is **not deployed**. It stays only for reference. Don't edit it
+expecting the live site to change.
 
-## Run / build / deploy
+- **Hosting:** GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`), custom
+  domain from `CNAME` (`swethathanabalan.com`). DNS is at Porkbun.
+- **Fonts:** Google Fonts: Fraunces (headings), Inter (body), Caveat (handwritten notes).
+
+## How the site is built
+
+- **`new-site/index.html` is the single source file.** It holds every page, all styles
+  (one `<style>` block) and all scripts (at the bottom).
+- Pages are `<section>`s in that file, shown by a small hash router:
+  home, `#about`, `#photography`, `#graphic-design`, `#sahay`, `#monster-walk`, `#septa`,
+  `#adult-you`. Links use real paths plus `data-spa="<id>"` (e.g.
+  `<a href="/project/sahay/" data-spa="sahay">`). On click the router switches the hash
+  instead of loading a new page.
+- **`scripts/build-project-pages.py` generates the indexable pages** from `index.html`:
+  `/project/sahay/`, `/project/monster-walk/`, `/project/septa/`, `/project/adult-you/`,
+  `/about/`, `/photography/`, `/graphic-design/`. Each gets its own title, description,
+  canonical, OG/Twitter tags, JSON-LD and cover image. The script also rewrites
+  `new-site/sitemap.xml` (including gallery images). Standard library only.
+- **Never hand-edit the generated pages.** Edit `new-site/index.html`, then run:
+
+  ```bash
+  python3 scripts/build-project-pages.py
+  ```
+
+  Commit the regenerated files too. The deploy workflow also runs the script.
+- **Redirect stubs (keep them):** old URLs `/project/sahay-home-companion/`,
+  `/project/talofa-games-retention/`, `/project/septa-mobile-redesign/`,
+  `/project/adult-you-platform/`, `/project/wanderai/`,
+  `/project/amazon-cancellation-teardown/`, `/deck/`, `/deck/quick/` and `404.html` are
+  small redirect pages that keep old links working.
+
+## Run / deploy
 
 ```bash
-npm install
-npm run dev      # local dev server (Vite)
-npm run build    # tsc + vite build -> dist/
-npm run preview  # preview the production build
+cd new-site && python3 -m http.server 8000   # open http://localhost:8000
 ```
 
-- **Deploy:** pushing to `main` triggers the GitHub Actions workflow, which runs
-  `npm ci`, `npm run build`, and publishes `dist/` to GitHub Pages. **Pushing to main
-  deploys to the live site.** Confirm with the user before pushing.
-- CI rebuilds from source, so `dist/` and `node_modules/` are **not committed**.
+- **Deploy:** pushing to `main` runs the workflow: build project pages, then upload
+  `new-site/` to GitHub Pages. **Pushing to `main` deploys to the live site. Confirm with
+  the user before pushing.**
+- If a deploy fails with `No artifacts named "github-pages" were found` right after a
+  successful upload, it is a transient GitHub error. Re-run the workflow
+  (`gh run rerun <id>`).
 
-## Critical conventions & gotchas (learned the hard way)
+## Where things live (in `new-site/`)
 
-1. **Restart the dev server after editing `tailwind.config.js`.** Tailwind reads its
-   config once at startup; changes (like dark-mode utilities) won't appear via HMR and
-   will look like "nothing changed." Production builds always regenerate fresh.
-2. **Colors go through tokens.** Prefer `var(--token)` / `dark:bg-[var(--surface)]`
-   over hardcoded hex. An early dark-mode pass hardcoded ~460 hex values and they
-   didn't track palette changes; that was reworked to tokens.
-3. **Keep the brand indigo (`#4338ca`) identical in dark mode** for the logo, the CTA
-   button, and accent links. It's a deliberate branding choice; a subtle light halo
-   (`text-shadow`) is used for legibility on the near-black background.
-4. **Respect `prefers-reduced-motion`** in all CSS and JS animation.
-5. **Never invent findings, metrics, product outcomes, or features** in case-study
-   copy. Only use facts the user provides. This is a hard rule.
-6. **Writing voice:** plain and human; avoid AI-writing tropes (negative parallelism,
-   rule-of-three padding, "leverage/utilize/seamlessly," em-dash overuse, dramatic
-   fragments). Reference: tropes.fyi.
-7. **Figma embeds** use the `embed.figma.com/proto/...?embed-host=share` format and
-   depend on the file being shared "Anyone with the link can view." The legacy
-   `figma.com/embed?url=` wrapper rendered blank.
-8. **Deck print CSS** (in `src/index.css`, `@media print`) is tuned for a fixed 16:9
-   landscape page so the PDF matches on-screen slides. Don't revert to px page sizing.
+- Theme tokens: CSS variables on `:root` in `index.html`. Light, dark and high-contrast
+  themes use `data-theme` on `<html>` and the theme menu in the nav.
+- Galleries: `assets/photography/`, `assets/graphic/`. About photos/video: `assets/about/`
+  (tap-to-flip stacks, `[data-deck]`). Every image needs alt text (the lightbox reads it).
+- Sahay prototype: `assets/sahay-app/` (embedded in an iframe on the Sahay page).
+- Project covers / OG images: `assets/<project>/cover.jpg` (set per page by the build script).
+- **Contact section** (`#contact`, bottom of every page): email, "View résumé" and LinkedIn.
+- **Résumé:** `new-site/Swetha_Thanabalan_Resume.pdf`. The "View résumé" button opens it
+  directly. To update it, replace the file and **keep the exact file name**.
+- `robots.txt` points to `https://swethathanabalan.com/sitemap.xml`.
+- Structured data (Person and WebSite JSON-LD) is in the `<head>` of `index.html`. Project
+  pages get their own JSON-LD from the build script.
 
-## Where things live
+## Analytics and search
 
-- Routes & dispatch: `src/App.tsx` (`ProjectRouter` picks the case-study component by id)
-- Project content: `src/data/projects.ts` (single source of truth) + `src/types.ts`
-- Resume / LinkedIn / email links: `src/data/links.ts`. To update the resume, replace
-  `public/Swetha_Thanabalan_Resume.pdf` and keep the file name.
-- About page galleries: Photography (`public/Photography`) and Graphic Design
-  (`public/Graphic`), lists in `src/pages/About.tsx`. Resize photos to ~2000px / under
-  ~700 KB before adding (originals were 5-30 MB). Every image needs alt text.
-- Homepage grid order: `src/components/WorkGrid.tsx` (`FEATURED` + `MORE_WORK` arrays)
-- Design tokens: `src/index.css` `:root` and `.dark`
-- SEO/meta/JSON-LD/crawlable fallback: `src/components/SEO.tsx` + `index.html`
+- **Google Analytics 4:** property "Swetha Thanabalan Portfolio", Measurement ID
+  `G-WGZC4LZF5T` (account tys.swetha@gmail.com). The tag is in the `<head>` of
+  `index.html`, so it reaches every generated page.
+  - Because in-page navigation is hash-based, a small script in that tag sends a
+    `page_view` on `hashchange` using the page's real path (e.g. `/project/septa/`).
+    "Page changes based on browser history events" is **turned off** in GA4 enhanced
+    measurement to avoid double counting. If you add a new page, add its id → path to the
+    `paths` map in that script.
+  - Enhanced measurement is on (scrolls, outbound clicks, file downloads), so résumé
+    downloads and LinkedIn clicks are tracked.
+  - The older GA4 property `G-XB86TK4EY2` belongs to swethaphotography.com. Don't use it here.
+- **Google Search Console:** Domain property `swethathanabalan.com`, verified with a
+  Porkbun DNS TXT record (don't delete it). Sitemap submitted on 2026-12-08.
 
-## Companion docs (in `docs/`)
+## Critical conventions
 
-- `01-what-weve-done.md` — full change log
-- `02-site-structure.md` — architecture, routes, components
-- `03-what-worked-what-didnt.md` — retrospective + known open items
-- `04-brand-guidelines.md` — colors, type, spacing, tokens, voice
-- `05-content-and-assets.md` — content inventory + asset manifest (unused files flagged)
-- `06-urls-and-seo.md` — route/URL map + SEO-preservation checklist
-- `07-todo-after-migration.md` — outstanding tasks (analytics, resume, cleanup, etc.)
-- `brand/design-tokens.json` — machine-readable tokens
+1. **Never invent findings, metrics, product outcomes, or features** in project copy. Only
+   use facts the user provides. This is a hard rule.
+2. **Writing voice:** short and plain, no em dashes, no AI-writing tropes (negative
+   parallelism, rule-of-three padding, "leverage/utilize/seamlessly", dramatic fragments).
+   Project pages use a neutral voice (no "I" or "we"), except Key decisions, which uses "I".
+   Never label anything "case study", don't mention years, and keep the tone diplomatic.
+3. **Respect `prefers-reduced-motion`** in all CSS and JS animation.
+4. **Brand indigo is `#4338CA`** (`--accent` / `--gold`). Colors go through the CSS
+   variables, not hardcoded hex.
+5. **Keep SEO/AEO intact:** each page needs its own title, description and canonical (the
+   build script handles this). Update `PAGES` in the script when adding a page.
+6. **Imagery is real photography** (the user's own or sourced), not illustrated or AI-rendered.
+
+## Companion docs
+
+The files in `docs/` (`01`–`07`) and `new-site/README.md`'s "Before going live" list were
+written for the React site and the migration. Most of that list is now done. Treat them
+as history, and trust this file where they disagree.
 
 ## Known open items
 
-- Google Search Console not set up (owner task).
-- `sameAs` schema is LinkedIn-only; add other profiles when available.
-- Per-project OG images still default to the headshot.
-- WanderAI uses placeholder visuals until real screenshots exist.
-- Amazon teardown card still uses an Unsplash stock thumbnail; replace with real screenshots.
-- A tactile / faux-3D redesign was explored in `mockup/` but not shipped.
+- `sameAs` in the Person schema is LinkedIn-only. Add other profiles (e.g. Instagram) when
+  the user confirms which.
+- No testimonials on the site yet (owner task).
+- WanderAI, the Amazon teardown and the /deck pages were not carried into the new site
+  (their old URLs redirect). Bring them back only if the user asks.
+- `assets/hero-hike.mp4` and `assets/about/dance.mp4` (~6 MB each) could be compressed.
+- The old React app in `src/` could be removed once the user is sure it isn't needed.
