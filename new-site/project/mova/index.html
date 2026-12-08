@@ -2322,7 +2322,13 @@ p.eyebrow, .cs-meta dt, .stop-count, .deck-label, .cs-tldr .eyebrow, .cs-page .c
 .cs-pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
 .cs-pairs dt { font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--ink); }
 .cs-pairs dd { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
-@media (max-width: 720px) { .cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.cs-persona { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 220px); gap: 36px; align-items: start; margin-top: 8px; }
+.cs-persona figure { margin: 0; }
+.cs-persona img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(23, 40, 60, 0.16)); }
+.cs-persona figcaption { margin-top: 12px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-persona figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .cs-persona { grid-template-columns: 1fr; } .cs-persona figure { max-width: 240px; } }
+.cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 .cs-log li { counter-increment: log; }
 .cs-log figure { margin: 0; }
 .cs-log img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
@@ -2604,19 +2610,42 @@ dialog.lightbox::backdrop { background: rgba(16, 12, 8, 0.9); }
 
   <section class="cs-sec">
     <p class="eyebrow">Meet Jaylen</p>
-    <h2>The kid who&rsquo;s always absent can be the reason someone else shows up.</h2>
-    <blockquote class="cs-quote">&ldquo;Nobody at school needs me. If I don&rsquo;t show up, nobody notices.&rdquo;<cite>Jaylen, 16, the primary persona</cite></blockquote>
-    <p>Jaylen takes two buses to school and misses one or two days a week. MOVA makes him a mentor to five 9th graders. One morning looks like this:</p>
+    <h2>The mentor: the kid who&rsquo;s always absent becomes the one someone counts on.</h2>
+    <div class="cs-persona">
+      <div>
+        <blockquote class="cs-quote">&ldquo;Nobody at school needs me. If I don&rsquo;t show up, nobody notices.&rdquo;<cite>Jaylen, 16, Detroit</cite></blockquote>
+        <p>Jaylen takes two buses to school and misses one or two days a week, mostly Mondays. He fell behind in math, so class feels pointless. He&rsquo;s also funny, well liked and the big-brother type who looks after his younger cousins.</p>
+        <p>Adults only reach out to scold him. MOVA gives him a real role instead: five 9th graders who count on him.</p>
+        <p><strong>His Monday with MOVA:</strong> at 6:45 a.m. MOVA pings him that Kayla has her first math test and she&rsquo;s nervous. When his bus runs late, MOVA finds him a backup route. He makes first period, texts Kayla &ldquo;you got this&rdquo; and meets her at lunch. His streak, his crew&rsquo;s points and his leadership credit all go up.</p>
+      </div>
+      <figure><img src="assets/mova/mentor.webp" alt="Jaylen's mentor dashboard: his streak, leadership credit hours, his crew of five with 3 here today, and a nudge that Kayla has her first math test" width="560" height="1217" loading="lazy"><figcaption><strong>Jaylen&rsquo;s dashboard</strong>His crew of five, and who needs him today.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Meet Kayla</p>
+    <h2>The mentee: someone a grade or two older who gets it.</h2>
+    <div class="cs-persona">
+      <div>
+        <blockquote class="cs-quote">&ldquo;High school is huge. I don&rsquo;t know anyone, and I&rsquo;m scared to ask.&rdquo;<cite>Kayla, 14, 9th grade, Detroit</cite></blockquote>
+        <p>Kayla is new to a big high school, shy and anxious about getting lost and falling behind. She did well in middle school, but she has already missed three days this fall from feeling overwhelmed. Teachers are busy, counselors feel intimidating, and she&rsquo;s embarrassed to say she&rsquo;s struggling.</p>
+        <p>MOVA gives her an older student to text, meet at lunch and ask the &ldquo;dumb&rdquo; questions.</p>
+        <p><strong>Her morning with MOVA:</strong> a gentle check-in asks how today looks. She taps &ldquo;Family stuff&rdquo; and doesn&rsquo;t have to explain. Jaylen&rsquo;s message is waiting, along with her bus time and a five-minute catch-up on the fractions she missed on Monday.</p>
+      </div>
+      <figure><img src="assets/mova/mentee.webp" alt="Kayla's home screen: a 6-day streak, a one-tap check-in with options like Bus is late and Family stuff, a message from her mentor Jaylen and her bus time" width="560" height="1217" loading="lazy"><figcaption><strong>Kayla&rsquo;s home</strong>A one-tap check-in that only she and her mentor see.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <p class="eyebrow">Together</p>
+    <h2>When someone needs you, you show up.</h2>
     <ol class="cs-list">
-      <li>Kayla, one of his mentees, taps &ldquo;Family stuff.&rdquo; She doesn&rsquo;t have to explain.</li>
+      <li>Kayla taps &ldquo;Family stuff.&rdquo; Only she and Jaylen see it.</li>
       <li>Jaylen gets a tip: check in kindly, don&rsquo;t ask why. MOVA drafts a kind message, checks that it&rsquo;s safe, and he sends it.</li>
+      <li>Kayla does a catch-up question at her level and comes back to class.</li>
       <li>Mr. Robinson, the teacher advisor, approves Jaylen&rsquo;s log in one tap. The minutes count toward leadership credit.</li>
     </ol>
-    <div class="cs-screens cs-screens-3">
-      <figure><img src="assets/mova/mentee.webp" alt="Kayla's home screen: a 6-day streak, a one-tap check-in with options like Bus is late and Family stuff, a message from her mentor Jaylen and her bus time" width="560" height="1217" loading="lazy"><figcaption><strong>Kayla&rsquo;s home</strong>A one-tap check-in that only she and her mentor see.</figcaption></figure>
-      <figure><img src="assets/mova/mentor.webp" alt="Jaylen's mentor dashboard: his streak, leadership credit hours, his crew of five with 3 here today, and a nudge that Kayla has her first math test" width="560" height="1217" loading="lazy"><figcaption><strong>Jaylen&rsquo;s dashboard</strong>His crew of five, and who needs him today.</figcaption></figure>
-      <figure><img src="assets/mova/mentor-dark.webp" alt="The same mentor dashboard in dark mode" width="560" height="1217" loading="lazy"><figcaption><strong>Dark mode</strong>The same dashboard, for late-night check-ins.</figcaption></figure>
-    </div>
+    <p>Showing up gives Kayla someone in her corner and gives Jaylen a reason to be there. In time, mentees can grow into mentors.</p>
   </section>
 
   <section class="cs-sec">

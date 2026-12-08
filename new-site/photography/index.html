@@ -2697,7 +2697,13 @@ p.eyebrow, .cs-meta dt, .stop-count, .deck-label, .cs-tldr .eyebrow, .cs-page .c
 .cs-pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); }
 .cs-pairs dt { font-family: var(--font-ui); font-size: 15px; font-weight: 600; color: var(--ink); }
 .cs-pairs dd { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
-@media (max-width: 720px) { .cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.cs-persona { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 220px); gap: 36px; align-items: start; margin-top: 8px; }
+.cs-persona figure { margin: 0; }
+.cs-persona img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(23, 40, 60, 0.16)); }
+.cs-persona figcaption { margin-top: 12px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cs-persona figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .cs-persona { grid-template-columns: 1fr; } .cs-persona figure { max-width: 240px; } }
+.cs-sec .cs-log { list-style: none; counter-reset: log; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 .cs-log li { counter-increment: log; }
 .cs-log figure { margin: 0; }
 .cs-log img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
