@@ -5,6 +5,28 @@
 <base href="/">
 <script>window.__PAGE__ = "graphic-design";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 (property: Swetha Thanabalan Portfolio). In-page navigation
+     uses #hash routes, so each one is sent as a page view under its real address. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WGZC4LZF5T"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-WGZC4LZF5T');
+(function () {
+  var paths = { sahay: '/project/sahay/', 'monster-walk': '/project/monster-walk/', septa: '/project/septa/',
+    'adult-you': '/project/adult-you/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
+  var last = location.pathname;
+  window.addEventListener('hashchange', function () {
+    var p = paths[location.hash.slice(1)] || (location.hash ? null : '/');
+    if (!p || p === last) return;
+    last = p;
+    setTimeout(function () {
+      gtag('event', 'page_view', { page_location: 'https://swethathanabalan.com' + p, page_path: p, page_title: document.title });
+    }, 0);
+  });
+})();
+</script>
 <title>Graphic design | Swetha Thanabalan</title>
 <meta name="author" content="Swetha Thanabalan">
 <meta name="description" content="Posters, editorial layouts, ads, and brand assets from my communication and marketing work.">
