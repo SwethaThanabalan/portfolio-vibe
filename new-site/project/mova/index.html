@@ -12,19 +12,30 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-WGZC4LZF5T');
 (function () {
+  /* Pages are #hash routes on one page, so tell GA4 the real address of the page being read.
+     'set' makes every later event (page views, scrolls, clicks, reading time) count on that page. */
+  var SITE = 'https://swethathanabalan.com';
   var paths = { sahay: '/project/sahay/', 'monster-walk': '/project/monster-walk/', septa: '/project/septa/',
     'adult-you': '/project/adult-you/', dwt: '/project/dwt-crossing-assistant/', mova: '/project/mova/', rainier: '/project/malai/', about: '/about/', photography: '/photography/', 'graphic-design': '/graphic-design/' };
-  var last = location.pathname;
-  window.addEventListener('hashchange', function () {
-    var p = paths[location.hash.slice(1)] || (location.hash ? null : '/');
+  function current() { var h = location.hash.slice(1); return paths[h] || (h ? null : location.pathname); }
+  var last = current() || location.pathname;
+  gtag('set', { page_location: SITE + last + location.search });
+  gtag('config', 'G-WGZC4LZF5T');
+  function track() {
+    var p = current();
     if (!p || p === last) return;
     last = p;
     setTimeout(function () {
-      gtag('event', 'page_view', { page_location: 'https://swethathanabalan.com' + p, page_path: p, page_title: document.title });
+      gtag('set', { page_location: SITE + p, page_title: document.title });
+      gtag('event', 'page_view');
     }, 0);
-  });
+  }
+  window.addEventListener('hashchange', track);
+  window.addEventListener('popstate', track);
+  /* "Back to all projects" uses pushState, which fires no event. */
+  var push = history.pushState;
+  history.pushState = function () { var r = push.apply(this, arguments); track(); return r; };
 })();
 </script>
 <title>MOVA: Show up. Show the way. | Swetha Thanabalan</title>
